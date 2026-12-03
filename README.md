@@ -1,31 +1,32 @@
 # ZXAN — portfolio
 
-An editorial, responsive portfolio with a restrained Three.js hero study. Built with HTML, CSS and vanilla JavaScript; no bundler or build step.
+A responsive portfolio built with semantic HTML, CSS and vanilla JavaScript.
 
-## Preview
-Run `python3 -m http.server 8000` in the repository root and open `http://localhost:8000`.
-
-## Design direction
-- Warm paper / ink palette, strong typography, fine rules and editorial project rows
-- A small interactive Three.js metallic torus-knot study in the hero, with pointer interaction
-- Light and dark themes, reduced-motion handling and a static visual fallback if WebGL / CDN loading is unavailable
-- Responsive layout and scroll reveals
-- Personal quote: “Subtleness in simplicity is unique.”
+## Design
+- Clean, confident typography with one consistent typeface treatment for the name
+- Warm neutral surfaces, restrained blue accent and clear project cards
+- Responsive light and dark themes
+- GSAP entrance and scroll reveals, with reduced-motion support
+- Abstract CSS artwork in the hero; no WebGL dependency
 
 ## Content
 - Featured work: Faculty Allocator, SyscallGuard, Black Box, dawes and void-society Server
 - Live public GitHub profile statistics and recent repository activity
 - Experience, open-source contributions, leadership and education
+- Personal quote: “Subtleness in simplicity is unique.”
 - Resume link: `Azaan_Husain_Resume.pdf`
 - Canonical and Open Graph metadata prepared for `https://zxan.xyz/`
 
-## Three.js
-The hero dynamically imports Three.js `0.180.0` from jsDelivr. If WebGL or the CDN is unavailable, the page keeps a CSS fallback visual. Animation pauses when the hero is off-screen; reduced-motion preferences render a still frame.
+## Preview
+Run `python3 -m http.server 8000` in the repository root and open `http://localhost:8000`.
+
+## Motion
+GSAP 3.13.0 and ScrollTrigger are loaded from jsDelivr. Motion is intentionally subtle and disabled when the visitor prefers reduced motion. The page remains usable if the animation CDN is unavailable.
 
 ## Domain / hosting
-The page metadata is prepared for `zxan.xyz`. DNS, GitHub Pages custom-domain settings and the `CNAME` file are intentionally not changed yet. Complete these after reviewing and merging the redesign.
+DNS, GitHub Pages custom-domain settings and the `CNAME` file remain intentionally untouched until final approval.
 
 ## Before publishing
-1. Replace the existing `Azaan_Husain_Resume.pdf` in the repository root with the newly supplied PDF.
-2. Check all project descriptions, contribution counts and external profile links.
+1. Replace the existing `Azaan_Husain_Resume.pdf` with the updated PDF supplied earlier.
+2. Verify project descriptions, contribution counts and external profile links.
 3. After approval, merge the redesign and configure GitHub Pages and DNS for `zxan.xyz`.
