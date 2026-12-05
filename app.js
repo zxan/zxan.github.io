@@ -476,7 +476,7 @@ const ABOUT = {
     const repos = (await res.json())
       .filter((r) => !r.fork && !r.archived && r.name !== `${USER}.github.io`)
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-      .slice(0, 4);
+      .slice(0, 6);
     if (!repos.length) return;
     $("#repo-list").innerHTML = repos.map((r) => `
       <li><a href="${esc(r.html_url)}" rel="noopener" data-cursor="Open">${esc(r.name)}</a>

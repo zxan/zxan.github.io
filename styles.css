@@ -122,11 +122,10 @@ code { font-family: var(--mono); font-size: 0.84em; white-space: nowrap; }
 }
 .topbar.is-scrolled { box-shadow: 0 1px 0 var(--rule); }
 .topbar-row { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
-.logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-.logo svg { width: 1.75rem; height: 1.75rem; transition: transform 0.6s var(--ease); }
-.logo rect { fill: var(--ink); }
-.logo path { fill: none; stroke: var(--accent-bright); stroke-width: 6; }
-.logo:hover svg { transform: rotate(90deg); }
+.logo { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+/* the name followed by a terminal caret, like the typing line in the hero */
+.logo-mark { width: 0.42em; height: 0.95em; background: var(--accent-bright); }
+.logo:hover .logo-mark { animation: blink 0.9s steps(1) infinite; }
 .nav { display: flex; gap: 1.9rem; margin-left: auto; font-size: 0.95rem; }
 .nav a { position: relative; font-weight: 500; padding: 0.3rem 0; }
 .nav a::after {
