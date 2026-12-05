@@ -529,3 +529,13 @@ a.oss-row:hover .oss-n::after { transform: translateX(5px); }
 
 .cap-touch { display: none; }
 @media (hover: none) { .cap-fine { display: none; } .cap-touch { display: inline; } }
+
+/* ---------- Low-cost tier (integrated, shared or missing GPU) ----------
+   The scripts pick this tier; layout, content and all motion stay the same.
+   Only the paint work that a weak GPU struggles with is swapped out. */
+.low-fx .topbar { background: rgba(242, 242, 238, 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.low-fx .stage::after {
+  background: radial-gradient(closest-side, rgba(21, 21, 21, 0.2), rgba(21, 21, 21, 0.06) 60%, transparent);
+  filter: none;
+}
+.low-fx .glare { background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.24), transparent 45%); mix-blend-mode: normal; }

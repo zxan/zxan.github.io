@@ -6,11 +6,53 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const lerp = (a, b, t) => a + (b - a) * t;
 
+/* ---------- Performance tier ----------
+   Every effect exists in both tiers. "low" only swaps the most expensive
+   paint work (blur, blend modes, update rate) for plain equivalents.
+   The script in <head> applies a saved choice or weak-hardware hints before
+   first paint; here a software renderer or slow real frame times also select it. */
+const root = document.documentElement;
+const FX = { low: root.classList.contains("low-fx") };
+function setLowFx() {
+  if (FX.low) return;
+  FX.low = true;
+  root.classList.add("low-fx");
+}
+
+/* No GPU: the browser is drawing with a software renderer */
+(function detectSoftwareRenderer() {
+  if (FX.low) return;
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+  if (!gl) return; // WebGL unavailable says nothing about speed; the frame probe decides
+  const ext = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  const lose = gl.getExtension("WEBGL_lose_context");
+  if (lose) lose.loseContext();
+  if (/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic/i.test(name)) setLowFx();
+})();
+
+/* Integrated or shared GPU: measure the first second of real frames */
+(function probeFrames() {
+  if (FX.low || reduceMotion) return;
+  const gaps = [];
+  let last = 0;
+  function tick(t) {
+    if (last && t - last < 1000) gaps.push(t - last);
+    last = t;
+    if (gaps.length < 60) return requestAnimationFrame(tick);
+    gaps.sort((a, b) => a - b);
+    const slow = gaps.filter((g) => g > 40).length / gaps.length;
+    if (gaps[gaps.length >> 1] > 25 || slow > 0.2) setLowFx();
+  }
+  requestAnimationFrame(tick);
+})();
+
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- Pointer, shared by every effect ---------- */
-const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, moved: false };
-window.addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.moved = true; }, { passive: true });
+const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, moved: false, rev: 0 };
+window.addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.moved = true; pointer.rev++; }, { passive: true });
 
 /* ---------- Local time ---------- */
 (function clock() {
@@ -72,11 +114,16 @@ const megaChars = (function megaSplit() {
   const el = $("#rot");
   const words = ["eBPF security tools", "debuggers", "compiler fixes", "research tooling", "solvers that save weeks"];
   if (reduceMotion) return;
-  let w = 0;
+  let w = 0, onScreen = true;
+  // no need to retype while nobody can see it
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }).observe(el);
+  }
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   (async () => {
     await wait(3000);
     for (;;) {
+      while (!onScreen) await wait(500);
       const cur = words[w];
       for (let k = cur.length; k >= 0; k--) { el.textContent = cur.slice(0, k); await wait(26); }
       w = (w + 1) % words.length;
@@ -161,76 +208,121 @@ const megaChars = (function megaSplit() {
     document.documentElement.addEventListener("pointerenter", () => { if (pointer.moved) { ring.classList.remove("is-hidden"); dot.classList.remove("is-hidden"); } });
   }
 
+  // The loop only runs while something is actually moving; input events wake it.
+  let running = false, relayout = true;
+  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", wake, { passive: true });
+  window.addEventListener("pointermove", wake, { passive: true });
+  window.addEventListener("resize", wake);
+  window.addEventListener("pageshow", wake);
+  document.addEventListener("visibilitychange", wake);
+
   // 3D stack state
-  let srx = 58, srz = -38, gap = 44, hoverStack = false;
-  stage.addEventListener("pointerenter", () => { hoverStack = true; });
-  stage.addEventListener("pointerleave", () => { hoverStack = false; });
+  let srx = 58, srz = -38, gap = 44, hoverStack = false, stackSettled = false;
+  stage.addEventListener("pointerenter", () => { hoverStack = true; wake(); });
+  stage.addEventListener("pointerleave", () => { hoverStack = false; wake(); });
 
   // magnetic elements
   const magnets = finePointer && !reduceMotion ? $$(".magnetic") : [];
-  const magState = magnets.map(() => ({ x: 0, y: 0 }));
+  const magState = magnets.map(() => ({ x: 0, y: 0, tf: "" }));
+  let magSettled = true;
 
   // tilt cards
-  const tilt = visuals.map(() => ({ x: 0, y: 0, active: false }));
+  const tilt = visuals.map(() => ({ x: 0, y: 0, py: "", active: false, busy: false }));
   if (finePointer && !reduceMotion) {
     visuals.forEach((v, k) => {
-      v.addEventListener("pointerenter", () => { tilt[k].active = true; v.classList.add("is-tilting"); });
-      v.addEventListener("pointerleave", () => { tilt[k].active = false; v.classList.remove("is-tilting"); v.style.setProperty("--tx", "0deg"); v.style.setProperty("--ty", "0deg"); });
+      v.addEventListener("pointerenter", () => { tilt[k].active = true; v.classList.add("is-tilting"); wake(); });
+      v.addEventListener("pointerleave", () => { tilt[k].active = false; tilt[k].busy = false; tilt[k].x = tilt[k].y = 0; v.classList.remove("is-tilting"); v.style.setProperty("--tx", "0deg"); v.style.setProperty("--ty", "0deg"); });
     });
   }
 
-  // mega letter centres
-  let centres = [];
+  // mega letter centres, and where the stack sits on the page
+  const megaW = [], megaS = [];
+  let centres = [], stageBox = { top: 0, left: 0, w: 0, h: 0 };
   const measure = () => {
     centres = megaChars.map((c) => {
       const r = c.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 + window.scrollY };
     });
+    const r = stage.getBoundingClientRect();
+    stageBox = { top: r.top + window.scrollY, left: r.left, w: r.width, h: r.height };
+    relayout = true;
+    wake();
   };
   window.addEventListener("resize", measure);
   setTimeout(measure, 1600);
   if (document.fonts) document.fonts.ready.then(() => setTimeout(measure, 200));
 
-  let lastActive = -2;
+  let lastActive = -2, lastSy = -1, lastVh = -1, lastRev = -1, tick = 0;
   function frame() {
     const sy = window.scrollY, vh = window.innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
+    // "scrolled" also covers resizes and font swaps, which move everything
+    const scrolled = sy !== lastSy || vh !== lastVh || relayout;
+    const moved = pointer.rev !== lastRev;
+    let busy = false;
+    relayout = false;
 
-    // header + progress + active nav
-    bar.classList.toggle("is-scrolled", sy > 10);
-    progress.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
-    let a = -1;
-    navTargets.forEach((t, idx) => { if (t.getBoundingClientRect().top <= vh * 0.35) a = idx; });
-    if (a !== lastActive) { navLinks.forEach((l, idx) => l.classList.toggle("is-active", idx === a)); lastActive = a; }
+    if (scrolled) {
+      const max = document.documentElement.scrollHeight - vh;
+
+      // header + progress + active nav
+      bar.classList.toggle("is-scrolled", sy > 10);
+      progress.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
+      let a = -1;
+      navTargets.forEach((t, idx) => { if (t.getBoundingClientRect().top <= vh * 0.35) a = idx; });
+      if (a !== lastActive) { navLinks.forEach((l, idx) => l.classList.toggle("is-active", idx === a)); lastActive = a; }
+
+      // experience progress line
+      const er = expTrack.getBoundingClientRect();
+      const fill = clamp((vh * 0.6 - er.top) / er.height, 0, 1);
+      expFill.style.setProperty("--fill", fill.toFixed(3));
+      const fillY = er.top + fill * er.height;
+      expItems.forEach((li) => li.classList.toggle("is-passed", li.getBoundingClientRect().top + 30 <= fillY));
+    }
 
     if (!reduceMotion) {
-      // hero parallax: text drifts up a little slower than the page
       const heroP = clamp(sy / vh, 0, 1);
-      heroLeft.style.transform = `translate3d(0, ${heroP * -40}px, 0)`;
-      heroLeft.style.opacity = String(1 - heroP * 0.5);
+      if (scrolled) {
+        // hero parallax: text drifts up a little slower than the page
+        heroLeft.style.transform = `translate3d(0, ${heroP * -40}px, 0)`;
+        heroLeft.style.opacity = String(1 - heroP * 0.5);
+      }
 
       // 3D stack follows the pointer, opens on hover and on scroll
-      const sr = stage.getBoundingClientRect();
-      let nx = clamp((pointer.x - (sr.left + sr.width / 2)) / (window.innerWidth / 2), -1, 1);
-      let ny = clamp((pointer.y - (sr.top + sr.height / 2)) / (vh / 2), -1, 1);
-      if (!finePointer) { const t = performance.now() / 1000; nx = Math.sin(t * 0.45) * 0.7; ny = Math.sin(t * 0.3) * 0.3; }
-      srx = lerp(srx, 58 - ny * 14, 0.08);
-      srz = lerp(srz, -38 + nx * 22 - heroP * 30, 0.08);
-      gap = lerp(gap, (hoverStack ? 78 : 44) + heroP * 70, 0.08);
-      stack.style.setProperty("--rx", `${srx.toFixed(2)}deg`);
-      stack.style.setProperty("--rz", `${srz.toFixed(2)}deg`);
-      stack.style.setProperty("--gap", `${gap.toFixed(1)}px`);
+      const stTop = stageBox.top - sy;
+      const sway = !finePointer; // turns on its own on touch screens
+      if (stTop + stageBox.h > -200 && stTop < vh + 200) {
+        if (moved || scrolled || sway || !stackSettled) {
+          let nx = clamp((pointer.x - (stageBox.left + stageBox.w / 2)) / (window.innerWidth / 2), -1, 1);
+          let ny = clamp((pointer.y - (stTop + stageBox.h / 2)) / (vh / 2), -1, 1);
+          if (sway) { const t = performance.now() / 1000; nx = Math.sin(t * 0.45) * 0.7; ny = Math.sin(t * 0.3) * 0.3; }
+          const trx = 58 - ny * 14, trz = -38 + nx * 22 - heroP * 30, tgap = (hoverStack ? 78 : 44) + heroP * 70;
+          // on a slow machine the self-turning stack updates every other frame
+          if (!(FX.low && sway && (tick & 1))) {
+            srx = lerp(srx, trx, 0.08);
+            srz = lerp(srz, trz, 0.08);
+            gap = lerp(gap, tgap, 0.08);
+            stackSettled = Math.abs(srx - trx) < 0.02 && Math.abs(srz - trz) < 0.02 && Math.abs(gap - tgap) < 0.05;
+            stack.style.setProperty("--rx", `${srx.toFixed(2)}deg`);
+            stack.style.setProperty("--rz", `${srz.toFixed(2)}deg`);
+            stack.style.setProperty("--gap", `${gap.toFixed(1)}px`);
+          }
+        }
+        if (sway || !stackSettled) busy = true;
+      }
 
-      // giant name reacts to the pointer (only while the hero is on screen)
-      if (sy < vh && pointer.moved && finePointer && centres.length) {
+      // giant name reacts to the pointer (only while the hero is on screen and the pointer moved)
+      if (sy < vh && finePointer && moved && centres.length) {
         const R = Math.max(200, window.innerWidth * 0.16);
         let best = -1, bestD = Infinity;
         megaChars.forEach((c, k) => {
           const d = Math.hypot(pointer.x - centres[k].x, pointer.y + sy - centres[k].y);
           const t = Math.max(0, 1 - d / R);
           const e = t * t * (3 - 2 * t);
-          c.style.setProperty("--w", String(Math.round(800 - e * 560)));
-          c.style.setProperty("--s", `${Math.round(95 + e * 28)}%`);
+          // stepped values: a letter is only re-rendered once its weight really changes
+          const w = 800 - Math.round(e * 28) * 20, s = 95 + Math.round(e * 14) * 2;
+          if (w !== megaW[k]) { megaW[k] = w; c.style.setProperty("--w", String(w)); }
+          if (s !== megaS[k]) { megaS[k] = s; c.style.setProperty("--s", `${s}%`); }
           if (d < bestD) { bestD = d; best = k; }
         });
         megaChars.forEach((c, k) => c.classList.toggle("is-hot", k === best && bestD < R * 0.4));
@@ -238,53 +330,66 @@ const megaChars = (function megaSplit() {
 
       // project panels: 3D tilt + glare, and the drawing floats on scroll
       visuals.forEach((v, k) => {
+        const tl = tilt[k];
+        if (!scrolled && !(tl.active && (moved || tl.busy))) return;
         const r = v.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) return;
-        const centre = (r.top + r.height / 2 - vh / 2) / vh;
-        v.style.setProperty("--py", `${(centre * -26).toFixed(1)}px`);
-        if (tilt[k].active) {
+        if (scrolled) {
+          const py = ((r.top + r.height / 2 - vh / 2) / vh * -26).toFixed(1);
+          if (py !== tl.py) { tl.py = py; v.style.setProperty("--py", `${py}px`); }
+        }
+        if (tl.active && (moved || tl.busy)) {
           const px = (pointer.x - r.left) / r.width, py = (pointer.y - r.top) / r.height;
-          tilt[k].x = lerp(tilt[k].x, (px - 0.5) * 14, 0.2);
-          tilt[k].y = lerp(tilt[k].y, (0.5 - py) * 10, 0.2);
-          v.style.setProperty("--tx", `${tilt[k].x.toFixed(2)}deg`);
-          v.style.setProperty("--ty", `${tilt[k].y.toFixed(2)}deg`);
+          const tx = (px - 0.5) * 14, ty = (0.5 - py) * 10;
+          tl.x = lerp(tl.x, tx, 0.2);
+          tl.y = lerp(tl.y, ty, 0.2);
+          v.style.setProperty("--tx", `${tl.x.toFixed(2)}deg`);
+          v.style.setProperty("--ty", `${tl.y.toFixed(2)}deg`);
           v.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
           v.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+          // keeps easing to its final angle after the pointer stops
+          tl.busy = Math.abs(tl.x - tx) > 0.02 || Math.abs(tl.y - ty) > 0.02;
+          if (tl.busy) busy = true;
         }
       });
 
       // magnetic buttons
-      magnets.forEach((m, k) => {
-        const r = m.getBoundingClientRect();
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        const dx = pointer.x - cx, dy = pointer.y - cy;
-        const reach = Math.max(r.width, r.height) * 0.9;
-        const inside = Math.hypot(dx, dy) < reach;
-        magState[k].x = lerp(magState[k].x, inside ? dx * 0.28 : 0, 0.18);
-        magState[k].y = lerp(magState[k].y, inside ? dy * 0.28 : 0, 0.18);
-        m.style.transform = `translate3d(${magState[k].x.toFixed(2)}px, ${magState[k].y.toFixed(2)}px, 0)`;
-      });
+      if (finePointer && (moved || scrolled || !magSettled)) {
+        magSettled = true;
+        magnets.forEach((m, k) => {
+          const r = m.getBoundingClientRect();
+          const dx = pointer.x - (r.left + r.width / 2), dy = pointer.y - (r.top + r.height / 2);
+          const inside = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.9;
+          const st = magState[k];
+          st.x = lerp(st.x, inside ? dx * 0.28 : 0, 0.18);
+          st.y = lerp(st.y, inside ? dy * 0.28 : 0, 0.18);
+          const tf = `translate3d(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px, 0)`;
+          if (tf !== st.tf) { st.tf = tf; m.style.transform = tf; }
+          if (Math.abs(st.x) > 0.02 || Math.abs(st.y) > 0.02) magSettled = false;
+        });
+      }
+      if (!magSettled) busy = true;
 
       // cursor ring
       if (useCursor && pointer.moved) {
         if (dot.classList.contains("is-hidden")) { ring.classList.remove("is-hidden"); dot.classList.remove("is-hidden"); rx = pointer.x; ry = pointer.y; }
-        rx = lerp(rx, pointer.x, 0.2); ry = lerp(ry, pointer.y, 0.2);
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+        const settled = Math.abs(rx - pointer.x) < 0.1 && Math.abs(ry - pointer.y) < 0.1;
+        if (!settled || moved) {
+          rx = lerp(rx, pointer.x, 0.2); ry = lerp(ry, pointer.y, 0.2);
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        }
+        if (moved) dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+        if (!settled) busy = true;
       }
     }
 
-    // experience progress line
-    const er = expTrack.getBoundingClientRect();
-    const fill = clamp((vh * 0.6 - er.top) / er.height, 0, 1);
-    expFill.style.setProperty("--fill", fill.toFixed(3));
-    const fillY = er.top + fill * er.height;
-    expItems.forEach((li) => li.classList.toggle("is-passed", li.getBoundingClientRect().top + 30 <= fillY));
-
-    requestAnimationFrame(frame);
+    lastSy = sy; lastVh = vh; lastRev = pointer.rev; tick++;
+    // nothing left to ease: stop until the next scroll, pointer move or resize
+    if (busy || scrolled || moved) requestAnimationFrame(frame);
+    else running = false;
   }
   measure();
-  requestAnimationFrame(frame);
+  wake();
 })();
 
 /* ---------- Project drawings: play in view, replay on click ---------- */

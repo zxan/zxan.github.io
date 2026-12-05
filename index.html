@@ -17,7 +17,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+(function () {
+  var d = document.documentElement, choice = null;
+  d.classList.add("js");
+  // Performance tier. "?fx=low" or "?fx=full" in the URL is a saved, explicit
+  // choice; otherwise weak hardware hints start the page in the low-cost mode.
+  // app.js can still switch to it after measuring real frame times.
+  try {
+    var q = new URLSearchParams(location.search).get("fx");
+    if (q === "low" || q === "full") { localStorage.setItem("zxan-fx", q); choice = q; }
+    else choice = localStorage.getItem("zxan-fx");
+  } catch (e) {}
+  var hints = (navigator.deviceMemory && navigator.deviceMemory <= 4)
+    || navigator.hardwareConcurrency <= 2
+    || (navigator.connection && navigator.connection.saveData);
+  if (choice === "low" || (choice !== "full" && hints)) d.classList.add("low-fx");
+})();
+</script>
 <script src="app.js" defer></script>
 </head>
 <body>
