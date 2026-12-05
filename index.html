@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azaan Husain — Systems & Software Developer</title>
+<meta name="description" content="Azaan Husain — systems programmer and open-source contributor working across Linux, low-level software, security and backend systems.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Azaan Husain — Systems & Software Developer">
+<meta property="og:description" content="Systems programming, Linux security, low-level software and open source.">
+<meta property="og:url" content="https://zxan.xyz/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f2ee">
+<link rel="canonical" href="https://zxan.xyz/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+<!-- ================= Header ================= -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-row">
+    <a class="logo" href="#top" aria-label="Azaan Husain, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64"/><path d="M19 20h26L19 44h26"/></svg>
+      <span>zxan</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#open-source">Open source</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="Azaan_Husain_Resume.pdf">Résumé</a>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-top">
+      <span></span>
+      <span>India — <span id="clock">IST</span></span>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-left" id="hero-left">
+        <h1 class="mega" id="mega" aria-label="Azaan Husain">
+          <span class="mega-line">Azaan</span>
+          <span class="mega-line">Husain</span>
+        </h1>
+        <p class="rotator">I build <span class="rot" id="rot">eBPF security tools</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-intro">Systems programmer and CS student at KIET. I work close to the machine, on Linux internals, debuggers and the D compiler, and I like finding out what happens underneath an abstraction before building on top of it.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent magnetic" href="mailto:azaanhusain777@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-line magnetic" href="#work">See the work</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="stack" id="stack">
+            <div class="layer l1" style="--z:0"><span>hardware</span></div>
+            <div class="layer l2" style="--z:1"><span>kernel</span></div>
+            <div class="layer l3" style="--z:2"><span>eBPF / LSM hook</span></div>
+            <div class="layer l4" style="--z:3"><span>user space</span></div>
+            <div class="probe"></div>
+          </div>
+        </div>
+        <p class="stage-caption">The layers I like working in. <span class="cap-fine">Move the cursor to turn them; hover to pull them apart.</span><span class="cap-touch">Scroll to pull them apart.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Numbers ================= -->
+  <section class="wrap numbers" aria-label="Highlights">
+    <div class="num reveal"><strong data-count="5">5</strong><span>compiler fixes merged into dlang/dmd</span></div>
+    <div class="num reveal"><strong data-count="16" data-suffix="+">16+</strong><span>pull requests merged or opened upstream</span></div>
+    <div class="num reveal"><strong data-count="1300" data-suffix="+">1,300+</strong><span>people at MythX, the summit I organised</span></div>
+    <div class="num reveal"><strong>&lt;60s</strong><span>to allocate a semester, down from ~5 days</span></div>
+  </section>
+
+  <!-- ================= Work ================= -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap section-head">
+      <h2 id="work-h" class="title reveal-line"><span>Selected work</span></h2>
+      <span class="title-count">(05)</span>
+    </div>
+
+    <div class="wrap work-list">
+      <article class="work" data-anim>
+        <div class="work-visual-wrap">
+        <div class="work-visual reveal-clip panel-yellow" data-cursor="Replay">
+          <svg class="diagram" viewBox="0 0 420 180" role="img" aria-label="Allocation time went from about five days to under sixty seconds">
+            <text x="24" y="36" class="d-label">time to allocate a semester</text>
+            <text x="24" y="86" class="d-small">before</text>
+            <rect x="84" y="74" width="240" height="16" class="fa-before"/>
+            <text x="334" y="87" class="d-text">~5 days</text>
+            <text x="24" y="136" class="d-small">after</text>
+            <rect x="84" y="124" width="4" height="16" class="fa-after"/>
+            <text x="98" y="137" class="d-text">&lt; 60 s</text>
+          </svg>
+        <span class="glare" aria-hidden="true"></span></div>
+        </div>
+        <div class="work-text">
+          <span class="work-num">01</span>
+          <p class="work-kind">Optimisation — KIET, 2026</p>
+          <h3>Faculty Allocator</h3>
+          <p>Assigns subjects to faculty with Google OR-Tools CP-SAT. It replaced a manual process that took about five days with one that finishes in under a minute, and has since grown to 30+ subjects, multiple semesters, an admin publish step and feedback-based quality scoring. Now being prepared for college-wide use.</p>
+          <p class="work-stack">OR-Tools CP-SAT / FastAPI / React / SQLite / Railway / Vercel</p>
+        </div>
+      </article>
+
+      <article class="work" data-anim>
+        <div class="work-visual-wrap">
+        <div class="work-visual reveal-clip panel-ink" data-cursor="Replay"><svg class="diagram" viewBox="0 0 420 180" role="img" aria-label="An application's sendmsg call crosses into the kernel, where a BPF LSM hook lets one packet through to the network and blocks another"><defs><marker id="a-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<text x="20" y="26" class="d-label">user space</text>
+<text x="20" y="168" class="d-label">kernel</text>
+<line x1="20" y1="88" x2="400" y2="88" class="d-boundary"/>
+<rect x="52" y="36" width="104" height="34" rx="7" class="d-box"/><text x="104" y="58" class="d-text" text-anchor="middle">app</text>
+<path d="M104 70V128H156" class="d-flow" marker-end="url(#a-sg)"/>
+<text x="112" y="108" class="d-small">sendmsg()</text>
+<path d="M276 128H318" class="d-flow" marker-end="url(#a-sg)"/>
+<rect x="320" y="111" width="80" height="34" rx="7" class="d-box"/><text x="360" y="133" class="d-text" text-anchor="middle">network</text>
+<path d="M262 111L312 54" class="d-flow d-blocked"/>
+<circle r="4.5" class="d-packet" opacity="0"><animateMotion path="M104 70V128H352" dur="1.5s" begin="indefinite" data-delay="0.2" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="1.5s" begin="indefinite" data-delay="0.2" fill="freeze"/></circle>
+<circle r="4.5" class="d-packet d-packet-bad" opacity="0"><animateMotion path="M104 70V128H244L262 111L309 58" dur="1.5s" begin="indefinite" data-delay="1.9" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="1.5s" begin="indefinite" data-delay="1.9" fill="freeze"/></circle>
+<rect x="158" y="111" width="118" height="34" rx="7" class="d-box d-key"/><text x="217" y="133" class="d-text d-key-text" text-anchor="middle">BPF LSM hook</text>
+<g transform="translate(318 47)"><g class="d-x"><path d="M-7 -7L7 7M7 -7L-7 7"/><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.9;1" dur="0.45s" begin="indefinite" data-delay="3.35"/></g></g>
+<text x="332" y="52" class="d-small d-bad-text">denied</text>
+<text x="327" y="164" class="d-small d-ok-text">allowed</text>
+</svg><span class="glare" aria-hidden="true"></span></div>
+        </div>
+        <div class="work-text">
+          <span class="work-num">02</span>
+          <p class="work-kind">Kernel security — InnoTech26, CyberShield</p>
+          <h3>SyscallGuard</h3>
+          <p>A data-exfiltration firewall for Linux. A BPF LSM hook on <code>socket_sendmsg</code> enforces outbound network policy inside the kernel, so a process can’t quietly ship data out. Policies are managed from an Electron interface backed by Python.</p>
+          <p class="work-stack">eBPF / bcc / Python / Electron / React</p>
+        </div>
+      </article>
+
+      <article class="work" data-anim>
+        <div class="work-visual-wrap">
+        <div class="work-visual reveal-clip panel-blue" data-cursor="Replay"><svg class="diagram" viewBox="0 0 420 180" role="img" aria-label="A recording head sweeps a timeline of syscalls up to a SIGSEGV signal and a crash">
+<rect x="44" y="66" width="300" height="88" rx="10" class="d-window"/>
+<text x="54" y="58" class="d-label">recorded before the crash</text>
+<line x1="24" y1="116" x2="396" y2="116" class="d-axis"/>
+<circle cx="70" cy="116" r="4.5" class="d-dot"><animate attributeName="r" values="4.5;8;4.5" dur="0.4s" begin="indefinite" data-delay="0.42"/></circle><text x="70" y="136" class="d-small" text-anchor="middle">execve</text><circle cx="122" cy="116" r="4.5" class="d-dot"><animate attributeName="r" values="4.5;8;4.5" dur="0.4s" begin="indefinite" data-delay="0.77"/></circle><text x="122" y="96" class="d-small" text-anchor="middle">clone</text><circle cx="170" cy="116" r="4.5" class="d-dot"><animate attributeName="r" values="4.5;8;4.5" dur="0.4s" begin="indefinite" data-delay="1.09"/></circle><text x="170" y="136" class="d-small" text-anchor="middle">openat</text><circle cx="222" cy="116" r="4.5" class="d-dot"><animate attributeName="r" values="4.5;8;4.5" dur="0.4s" begin="indefinite" data-delay="1.44"/></circle><text x="222" y="96" class="d-small" text-anchor="middle">mmap</text><circle cx="274" cy="116" r="4.5" class="d-dot"><animate attributeName="r" values="4.5;8;4.5" dur="0.4s" begin="indefinite" data-delay="1.78"/></circle><text x="274" y="136" class="d-small" text-anchor="middle">write</text>
+<circle cx="318" cy="116" r="5.5" class="d-dot d-bad"><animate attributeName="r" values="5.5;9;5.5" dur="0.4s" begin="indefinite" data-delay="2.08"/></circle>
+<text x="318" y="96" class="d-small d-bad-text" text-anchor="middle">SIGSEGV</text>
+<line x1="44" y1="70" x2="44" y2="150" class="d-scan" opacity="0">
+<animateTransform attributeName="transform" type="translate" values="0 0;300 0" dur="2.0s" begin="indefinite" data-delay="0.25" fill="freeze"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="2.0s" begin="indefinite" data-delay="0.25" fill="freeze"/>
+</line>
+<g transform="translate(370 116)"><g class="d-x"><path d="M-8 -8L8 8M8 -8L-8 8"/><animateTransform attributeName="transform" type="scale" additive="sum" values="1;2;1" dur="0.45s" begin="indefinite" data-delay="2.35"/></g></g>
+<text x="370" y="144" class="d-small" text-anchor="middle">crash</text>
+<text x="24" y="172" class="d-small d-dim">regs, stack, symbols, threads</text>
+</svg><span class="glare" aria-hidden="true"></span></div>
+        </div>
+        <div class="work-text">
+          <span class="work-num">03</span>
+          <p class="work-kind">Debugging — 24-hour hackathon</p>
+          <h3>Black Box</h3>
+          <p>A flight recorder for Linux processes. GDB’s Python API captures registers, stack traces, symbols and execution history, then syscalls, thread events and signals are lined up into a timeline of exactly what happened before a crash.</p>
+          <p class="work-stack">GDB Python API / Python / FastAPI / Linux</p>
+        </div>
+      </article>
+
+      <article class="work" data-anim>
+        <div class="work-visual-wrap">
+        <div class="work-visual reveal-clip panel-green" data-cursor="Replay"><svg class="diagram" viewBox="0 0 420 180" role="img" aria-label="Illustration of reachability probes for several onion services arriving over time, mostly up with a few outages">
+<text x="20" y="26" class="d-label">probes over time</text>
+<g transform="translate(300 16)"><rect width="10" height="10" rx="2" class="d-cell d-legend"/><text x="15" y="9" class="d-small">up</text><rect x="44" width="10" height="10" rx="2" class="d-cell d-cell-down d-legend"/><text x="59" y="9" class="d-small">down</text></g>
+<text x="20" y="58" class="d-small d-dim">onion 1</text><rect x="84" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:0ms"/><rect x="97" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:55ms"/><rect x="110" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:110ms"/><rect x="123" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:165ms"/><rect x="136" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:220ms"/><rect x="149" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:275ms"/><rect x="162" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:330ms"/><rect x="175" y="44" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:385ms"/><rect x="188" y="44" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:440ms"/><rect x="201" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:495ms"/><rect x="214" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:550ms"/><rect x="227" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:605ms"/><rect x="240" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:660ms"/><rect x="253" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:715ms"/><rect x="266" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:770ms"/><rect x="279" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:825ms"/><rect x="292" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:880ms"/><rect x="305" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:935ms"/><rect x="318" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:990ms"/><rect x="331" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:1045ms"/><rect x="344" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:1100ms"/><rect x="357" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:1155ms"/><rect x="370" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:1210ms"/><rect x="383" y="44" width="10" height="20" rx="2" class="d-cell" style="--d:1265ms"/><text x="20" y="86" class="d-small d-dim">onion 2</text><rect x="84" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:25ms"/><rect x="97" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:80ms"/><rect x="110" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:135ms"/><rect x="123" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:190ms"/><rect x="136" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:245ms"/><rect x="149" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:300ms"/><rect x="162" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:355ms"/><rect x="175" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:410ms"/><rect x="188" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:465ms"/><rect x="201" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:520ms"/><rect x="214" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:575ms"/><rect x="227" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:630ms"/><rect x="240" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:685ms"/><rect x="253" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:740ms"/><rect x="266" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:795ms"/><rect x="279" y="72" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:850ms"/><rect x="292" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:905ms"/><rect x="305" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:960ms"/><rect x="318" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1015ms"/><rect x="331" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1070ms"/><rect x="344" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1125ms"/><rect x="357" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1180ms"/><rect x="370" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1235ms"/><rect x="383" y="72" width="10" height="20" rx="2" class="d-cell" style="--d:1290ms"/><text x="20" y="114" class="d-small d-dim">onion 3</text><rect x="84" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:50ms"/><rect x="97" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:105ms"/><rect x="110" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:160ms"/><rect x="123" y="100" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:215ms"/><rect x="136" y="100" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:270ms"/><rect x="149" y="100" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:325ms"/><rect x="162" y="100" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:380ms"/><rect x="175" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:435ms"/><rect x="188" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:490ms"/><rect x="201" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:545ms"/><rect x="214" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:600ms"/><rect x="227" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:655ms"/><rect x="240" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:710ms"/><rect x="253" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:765ms"/><rect x="266" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:820ms"/><rect x="279" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:875ms"/><rect x="292" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:930ms"/><rect x="305" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:985ms"/><rect x="318" y="100" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:1040ms"/><rect x="331" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:1095ms"/><rect x="344" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:1150ms"/><rect x="357" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:1205ms"/><rect x="370" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:1260ms"/><rect x="383" y="100" width="10" height="20" rx="2" class="d-cell" style="--d:1315ms"/><text x="20" y="142" class="d-small d-dim">onion 4</text><rect x="84" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:75ms"/><rect x="97" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:130ms"/><rect x="110" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:185ms"/><rect x="123" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:240ms"/><rect x="136" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:295ms"/><rect x="149" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:350ms"/><rect x="162" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:405ms"/><rect x="175" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:460ms"/><rect x="188" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:515ms"/><rect x="201" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:570ms"/><rect x="214" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:625ms"/><rect x="227" y="128" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:680ms"/><rect x="240" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:735ms"/><rect x="253" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:790ms"/><rect x="266" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:845ms"/><rect x="279" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:900ms"/><rect x="292" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:955ms"/><rect x="305" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:1010ms"/><rect x="318" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:1065ms"/><rect x="331" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:1120ms"/><rect x="344" y="128" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:1175ms"/><rect x="357" y="128" width="10" height="20" rx="2" class="d-cell d-cell-down" style="--d:1230ms"/><rect x="370" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:1285ms"/><rect x="383" y="128" width="10" height="20" rx="2" class="d-cell" style="--d:1340ms"/>
+</svg><span class="glare" aria-hidden="true"></span></div>
+        </div>
+        <div class="work-text">
+          <span class="work-num">04</span>
+          <p class="work-kind">Network research — in progress</p>
+          <h3>dawes</h3>
+          <p>Measures the availability and churn of Tor onion services. A crawler and a custom pinger record reachability and response times, track uptime and produce availability reports. A two-person research project.</p>
+          <p class="work-stack">Python / crawler / measurement</p>
+        </div>
+      </article>
+
+      <article class="work" data-anim>
+        <div class="work-visual-wrap">
+        <div class="work-visual reveal-clip panel-orange" data-cursor="Replay"><svg class="diagram" viewBox="0 0 420 180" role="img" aria-label="A central Ubuntu server connected to about twenty club members over a private Tailscale network">
+<ellipse cx="210" cy="92" rx="40" ry="20" class="d-ring" opacity="0">
+<animate attributeName="rx" values="40;175" dur="1.4s" begin="indefinite" data-delay="1.3" fill="freeze"/>
+<animate attributeName="ry" values="20;68" dur="1.4s" begin="indefinite" data-delay="1.3" fill="freeze"/>
+<animate attributeName="opacity" values="0.7;0" dur="1.4s" begin="indefinite" data-delay="1.3" fill="freeze"/>
+</ellipse>
+<line x1="210" y1="92" x2="376.1" y2="101.6" class="d-link" pathLength="1" style="--d:0ms"/><line x1="210" y1="92" x2="360.2" y2="120.7" class="d-link" pathLength="1" style="--d:45ms"/><line x1="210" y1="92" x2="329.6" y2="136.9" class="d-link" pathLength="1" style="--d:90ms"/><line x1="210" y1="92" x2="287.3" y2="148.8" class="d-link" pathLength="1" style="--d:135ms"/><line x1="210" y1="92" x2="237.5" y2="155.1" class="d-link" pathLength="1" style="--d:180ms"/><line x1="210" y1="92" x2="184.9" y2="155.3" class="d-link" pathLength="1" style="--d:225ms"/><line x1="210" y1="92" x2="134.8" y2="149.2" class="d-link" pathLength="1" style="--d:270ms"/><line x1="210" y1="92" x2="92.1" y2="137.6" class="d-link" pathLength="1" style="--d:315ms"/><line x1="210" y1="92" x2="60.9" y2="121.5" class="d-link" pathLength="1" style="--d:360ms"/><line x1="210" y1="92" x2="44.3" y2="102.5" class="d-link" pathLength="1" style="--d:405ms"/><line x1="210" y1="92" x2="43.9" y2="82.4" class="d-link" pathLength="1" style="--d:450ms"/><line x1="210" y1="92" x2="59.8" y2="63.3" class="d-link" pathLength="1" style="--d:495ms"/><line x1="210" y1="92" x2="90.4" y2="47.1" class="d-link" pathLength="1" style="--d:540ms"/><line x1="210" y1="92" x2="132.7" y2="35.2" class="d-link" pathLength="1" style="--d:585ms"/><line x1="210" y1="92" x2="182.5" y2="28.9" class="d-link" pathLength="1" style="--d:630ms"/><line x1="210" y1="92" x2="235.1" y2="28.7" class="d-link" pathLength="1" style="--d:675ms"/><line x1="210" y1="92" x2="285.2" y2="34.8" class="d-link" pathLength="1" style="--d:720ms"/><line x1="210" y1="92" x2="327.9" y2="46.4" class="d-link" pathLength="1" style="--d:765ms"/><line x1="210" y1="92" x2="359.1" y2="62.5" class="d-link" pathLength="1" style="--d:810ms"/><line x1="210" y1="92" x2="375.7" y2="81.5" class="d-link" pathLength="1" style="--d:855ms"/><circle cx="376.1" cy="101.6" r="5" class="d-node" style="--d:250ms"/><circle cx="360.2" cy="120.7" r="5" class="d-node" style="--d:295ms"/><circle cx="329.6" cy="136.9" r="5" class="d-node" style="--d:340ms"/><circle cx="287.3" cy="148.8" r="5" class="d-node" style="--d:385ms"/><circle cx="237.5" cy="155.1" r="5" class="d-node" style="--d:430ms"/><circle cx="184.9" cy="155.3" r="5" class="d-node" style="--d:475ms"/><circle cx="134.8" cy="149.2" r="5" class="d-node" style="--d:520ms"/><circle cx="92.1" cy="137.6" r="5" class="d-node" style="--d:565ms"/><circle cx="60.9" cy="121.5" r="5" class="d-node" style="--d:610ms"/><circle cx="44.3" cy="102.5" r="5" class="d-node" style="--d:655ms"/><circle cx="43.9" cy="82.4" r="5" class="d-node" style="--d:700ms"/><circle cx="59.8" cy="63.3" r="5" class="d-node" style="--d:745ms"/><circle cx="90.4" cy="47.1" r="5" class="d-node" style="--d:790ms"/><circle cx="132.7" cy="35.2" r="5" class="d-node" style="--d:835ms"/><circle cx="182.5" cy="28.9" r="5" class="d-node" style="--d:880ms"/><circle cx="235.1" cy="28.7" r="5" class="d-node" style="--d:925ms"/><circle cx="285.2" cy="34.8" r="5" class="d-node" style="--d:970ms"/><circle cx="327.9" cy="46.4" r="5" class="d-node" style="--d:1015ms"/><circle cx="359.1" cy="62.5" r="5" class="d-node" style="--d:1060ms"/><circle cx="375.7" cy="81.5" r="5" class="d-node" style="--d:1105ms"/>
+<rect x="152" y="68" width="116" height="48" rx="9" class="d-box d-key"/>
+<text x="210" y="89" class="d-text d-key-text" text-anchor="middle">ubuntu server</text>
+<text x="210" y="106" class="d-small" text-anchor="middle">adguard dns, ntfy</text>
+</svg><span class="glare" aria-hidden="true"></span></div>
+        </div>
+        <div class="work-text">
+          <span class="work-num">05</span>
+          <p class="work-kind">Infrastructure — cybersecurity club</p>
+          <h3>void-society server</h3>
+          <p>A headless Ubuntu server for about 20 club members, reachable over Tailscale with SSH key authentication. AdGuard Home filters DNS for the whole network, and health checks send alerts through ntfy.</p>
+          <p class="work-stack">Ubuntu Server / Tailscale / AdGuard Home / ntfy</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Open source ================= -->
+  <section class="section" id="open-source" aria-labelledby="oss-h">
+    <div class="wrap section-head">
+      <h2 id="oss-h" class="title reveal-line"><span>Open source</span></h2>
+      <span class="title-count">(16+ PRs)</span>
+    </div>
+
+    <div class="wrap oss-list">
+      <a class="oss-row reveal" href="https://github.com/dlang/dmd/pulls?q=is%3Apr+author%3Azxan+is%3Amerged" rel="noopener" data-cursor="Open">
+        <span class="oss-repo">dlang/dmd</span>
+        <span class="oss-what">Compiler fixes: <code>-deps</code> with <code>-betterC</code>, a <code>with</code>-qualifier parser regression, CTFE array assignment, dtoh union visibility, and a miscompile under <code>-O</code>.</span>
+        <span class="oss-n">5 merged</span>
+      </a>
+      <a class="oss-row reveal" href="https://github.com/Pure-D/serve-d/pull/424" rel="noopener" data-cursor="Open">
+        <span class="oss-repo">Pure-D/serve-d</span>
+        <span class="oss-what">Fixed a language-server crash when Kate opened duplicate workspace roots; reworked after review caught a regression.</span>
+        <span class="oss-n">PR #424</span>
+      </a>
+      <a class="oss-row reveal" href="https://github.com/mandiant/capa/pulls?q=is%3Apr+author%3Azxan" rel="noopener" data-cursor="Open">
+        <span class="oss-repo">mandiant/capa</span>
+        <span class="oss-what">Contribution to Mandiant FLARE’s tool for identifying capabilities in executables, merged after maintainer review.</span>
+        <span class="oss-n">Merged</span>
+      </a>
+      <div class="oss-row reveal">
+        <span class="oss-repo">GSSoC + SWoC ’26</span>
+        <span class="oss-what">Pull requests across seven projects: Flask and Python services, Rust command-line tooling, React, and Python schema validation.</span>
+        <span class="oss-n">9+ PRs</span>
+      </div>
+    </div>
+
+    <div class="wrap recent" id="github" hidden>
+      <p class="recent-title">Recently pushed on <a href="https://github.com/zxan" rel="noopener" data-cursor="Open">GitHub</a></p>
+      <ol class="recent-list" id="repo-list"></ol>
+    </div>
+  </section>
+
+  <!-- ================= Experience ================= -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="wrap exp">
+      <div class="exp-side">
+        <h2 id="exp-h" class="title reveal-line"><span>Experience</span></h2>
+        <p class="exp-note">Research, study and the community work around it.</p>
+      </div>
+      <div class="exp-track" id="exp-track">
+      <span class="exp-fill" id="exp-fill" aria-hidden="true"></span>
+      <ol class="exp-list">
+        <li class="reveal">
+          <span class="exp-when">Jun – Jul 2026</span>
+          <div>
+            <h3>Summer research intern</h3>
+            <p class="exp-org">CSIT Department, KIET Deemed to be University</p>
+            <p>Built the Faculty Allocator and kept developing it after the internship: 30+ subjects migrated, multi-semester support, an admin publish gate and feedback-based quality scoring.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="exp-when">2025 – now</span>
+          <div>
+            <h3>B.Tech, Computer Science &amp; IT</h3>
+            <p class="exp-org">KIET Deemed to be University, Ghaziabad</p>
+            <p>CGPA 8.38.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="exp-when">Apr 2025</span>
+          <div>
+            <h3>Organiser, MythX</h3>
+            <p class="exp-org">KIET</p>
+            <p>A cybersecurity summit with CTFs and talks for more than 1,300 participants.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="exp-when">CTF</span>
+          <div>
+            <h3>VOID CTF — top 7</h3>
+            <p>Solved web, forensics, steganography, OSINT and pwn challenges, and published writeups.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="exp-when">Innovation</span>
+          <div>
+            <h3>Samsung Solve for Tomorrow</h3>
+            <p>Worked on KisaanMitra, on-device diagnosis of crop diseases.</p>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Toolkit ================= -->
+  <section class="section" id="toolkit" aria-labelledby="tools-h">
+    <div class="wrap section-head">
+      <h2 id="tools-h" class="title reveal-line"><span>Toolkit</span></h2>
+      <span class="title-count">(what I reach for)</span>
+    </div>
+    <div class="wrap tools">
+      <div class="tool reveal">
+        <h3>Languages</h3>
+        <p><span>C</span> <span>C++</span> <span>Python</span> <span>D</span> <span>Bash</span> <span>JavaScript</span> <span>TypeScript</span> <span>SQL</span></p>
+      </div>
+      <div class="tool reveal">
+        <h3>Systems &amp; security</h3>
+        <p><span>Linux</span> <span>Fedora</span> <span>Ubuntu</span> <span>Kali</span> <span>FreeBSD</span> <span>eBPF / bcc</span> <span>GDB</span> <span>QEMU / KVM</span> <span>Tailscale</span></p>
+      </div>
+      <div class="tool reveal">
+        <h3>Frameworks &amp; tools</h3>
+        <p><span>Git</span> <span>FastAPI</span> <span>React</span> <span>OR-Tools CP-SAT</span> <span>SQLite</span> <span>Railway</span> <span>Vercel</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Contact ================= -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <p class="contact-kicker">Contact</p>
+      <h2 id="contact-h" class="contact-title">
+        <span class="reveal-line"><span>Got an interesting</span></span>
+        <span class="reveal-line"><span>problem? <em>Let’s talk.</em></span></span>
+      </h2>
+
+      <div class="contact-row">
+        <button class="email" id="copy-email" type="button" data-email="azaanhusain777@gmail.com" data-cursor="Copy">
+          <span class="email-text">azaanhusain777@gmail.com</span>
+          <span class="email-hint" id="copy-hint">Click to copy</span>
+        </button>
+        <a class="say-hi magnetic" id="say-hi" href="mailto:azaanhusain777@gmail.com" data-cursor="Write">
+          <span>Say hi</span>
+        </a>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://github.com/zxan" rel="noopener" data-cursor="Open">GitHub ↗</a>
+        <a href="https://linkedin.com/in/azaan-husain/" rel="noopener" data-cursor="Open">LinkedIn ↗</a>
+        <a href="https://x.com/husain_azaan" rel="noopener" data-cursor="Open">X ↗</a>
+        <a href="Azaan_Husain_Resume.pdf" data-cursor="Open">Résumé ↗</a>
+      </div>
+    </div>
+
+    <footer class="wrap footer">
+      <p>“Subtleness in simplicity is unique.”</p>
+      <p>© <span id="year">2026</span> Azaan Husain — zxan.xyz</p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
