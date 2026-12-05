@@ -10,7 +10,7 @@
 <meta property="og:description" content="Systems programming, Linux security, low-level software and open source.">
 <meta property="og:url" content="https://zxan.xyz/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f2f2ee">
+<meta name="theme-color" content="#f1eee6">
 <link rel="canonical" href="https://zxan.xyz/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,8 +99,8 @@
 
   <!-- ================= Numbers ================= -->
   <section class="wrap numbers" aria-label="Highlights">
-    <div class="num reveal"><strong data-count="5">5</strong><span>compiler fixes merged into dlang/dmd</span></div>
-    <div class="num reveal"><strong data-count="16" data-suffix="+">16+</strong><span>pull requests merged or opened upstream</span></div>
+    <div class="num reveal"><strong data-count="8" data-stat="dmd">8</strong><span>pull requests merged into dlang/dmd</span></div>
+    <div class="num reveal"><strong data-count="33" data-stat="prs">33</strong><span>pull requests merged or opened upstream</span></div>
     <div class="num reveal"><strong data-count="1300" data-suffix="+">1,300+</strong><span>people at MythX, the summit I organised</span></div>
     <div class="num reveal"><strong>&lt;60s</strong><span>to allocate a semester, down from ~5 days</span></div>
   </section>
@@ -238,14 +238,14 @@
   <section class="section" id="open-source" aria-labelledby="oss-h">
     <div class="wrap section-head">
       <h2 id="oss-h" class="title reveal-line"><span>Open source</span></h2>
-      <span class="title-count">(16+ PRs)</span>
+      <span class="title-count" id="oss-count" data-stat="prs-count">(33 PRs)</span>
     </div>
 
     <div class="wrap oss-list">
       <a class="oss-row reveal" href="https://github.com/dlang/dmd/pulls?q=is%3Apr+author%3Azxan+is%3Amerged" rel="noopener" data-cursor="Open">
         <span class="oss-repo">dlang/dmd</span>
         <span class="oss-what">Compiler fixes: <code>-deps</code> with <code>-betterC</code>, a <code>with</code>-qualifier parser regression, CTFE array assignment, dtoh union visibility, and a miscompile under <code>-O</code>.</span>
-        <span class="oss-n">5 merged</span>
+        <span class="oss-n" data-stat="dmd-row">8 merged</span>
       </a>
       <a class="oss-row reveal" href="https://github.com/Pure-D/serve-d/pull/424" rel="noopener" data-cursor="Open">
         <span class="oss-repo">Pure-D/serve-d</span>
@@ -307,8 +307,9 @@
         <li class="reveal">
           <span class="exp-when">CTF</span>
           <div>
-            <h3>VOID CTF — top 7</h3>
-            <p>Solved web, forensics, steganography, OSINT and pwn challenges, and published writeups.</p>
+            <h3>CyberSecureX 2.0 — 1st place</h3>
+            <p class="exp-org">National CTF</p>
+            <p>Won it: first place in the final round (round 2). Solved web, forensics, steganography, OSINT and pwn challenges, and published writeups.</p>
           </div>
         </li>
         <li class="reveal">

@@ -164,8 +164,10 @@ const megaChars = (function megaSplit() {
   targetOf.forEach((_, watched) => io.observe(watched));
 
   function countUp(el) {
-    const end = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+    const t0 = performance.now();
     const step = (now) => {
+      // read the target each frame: live numbers may arrive mid-count
+      const end = +el.dataset.count, suffix = el.dataset.suffix || "";
       const p = Math.min((now - t0) / 1500, 1);
       el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN") + suffix;
       if (p < 1) requestAnimationFrame(step);
@@ -431,20 +433,54 @@ const megaChars = (function megaSplit() {
   });
 })();
 
-/* ---------- Recently pushed repos (hidden if GitHub is unreachable) ---------- */
+/* ---------- GitHub ---------- */
+const GH = { headers: { Accept: "application/vnd.github+json" } };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Live numbers. The HTML carries today's values as a fallback, so the page
+   is still correct when the API is unreachable or rate-limited. */
+(async function loadStats() {
+  const KEY = "zxan-gh-stats", DAY = 86400000;
+  const dmdOf = (el) => /dmd/.test(el.dataset.stat);
+  const apply = (c) => $$("[data-stat]").forEach((el) => {
+    const n = dmdOf(el) ? c.dmd : c.prs;
+    if (el.hasAttribute("data-count")) { el.dataset.count = n; el.dataset.suffix = ""; el.textContent = n.toLocaleString("en-IN"); }
+    else el.textContent = dmdOf(el) ? `${n} merged` : `(${n} PRs)`;
+  });
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (cached && Date.now() - cached.at < DAY) apply(cached);
+  try {
+    const count = async (q) => (await (await fetch(`https://api.github.com/search/issues?per_page=1&q=${encodeURIComponent(q)}`, { headers: GH.headers })).json()).total_count;
+    const [dmd, prs] = await Promise.all([
+      count(`author:${USER} is:pr is:merged repo:dlang/dmd`),
+      count(`author:${USER} is:pr -user:${USER}`), // merged or open, in other people's projects
+    ]);
+    if (!Number.isFinite(dmd) || !Number.isFinite(prs)) return;
+    const live = { dmd, prs, at: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(live)); } catch (e) {}
+    apply(live);
+  } catch (e) { /* keep the fallback numbers */ }
+})();
+
+/* ---------- Recently pushed repos (hidden if GitHub is unreachable) ---------- */
+// repos with no description on GitHub, in the site's own words
+const ABOUT = {
+  dawes: "Availability and churn of Tor onion services, measured",
+  syscallguard: "Data-exfiltration firewall for Linux, enforced by a BPF LSM hook",
+};
 (async function loadRepos() {
   try {
-    const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
+    const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`, { headers: GH.headers });
     if (!res.ok) return;
     const repos = (await res.json())
       .filter((r) => !r.fork && !r.archived && r.name !== `${USER}.github.io`)
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-      .slice(0, 6);
+      .slice(0, 4);
     if (!repos.length) return;
     $("#repo-list").innerHTML = repos.map((r) => `
       <li><a href="${esc(r.html_url)}" rel="noopener" data-cursor="Open">${esc(r.name)}</a>
-      <span>${esc(r.description || r.language || "")}</span></li>`).join("");
+      <span>${esc(ABOUT[r.name] || r.description || r.language || "")}</span></li>`).join("");
     $("#github").hidden = false;
   } catch (e) { /* stay hidden */ }
 })();
